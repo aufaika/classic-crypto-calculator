@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Classic Cryptography Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-text">
+          <h1>Classic Cryptography Calculator</h1>
+          <p>Vigenère • Affine • Playfair (26) • Hill • Enigma</p>
+        </div>
+
+        <div class="actions">
+          <button id="btnSwap" class="btn ghost" title="Swap input and output">
+            Swap
+          </button>
+          <button id="btnClear" class="btn ghost" title="Clear all fields">
+            Clear
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container grid">
+      <!-- LEFT: SETTINGS -->
+      <section class="card">
+        <div class="card-hd">
+          <p>Select a cipher and configure its parameters.</p>
+        </div>
+
+        <div class="form">
+          <div class="row">
+            <label for="cipher">Cipher</label>
+            <select id="cipher">
+              <option value="vigenere">Vigenere (Standard)</option>
+              <option value="affine">Affine</option>
+              <option value="playfair26">Playfair (26 letters)</option>
+              <option value="hill">Hill Cipher</option>
+              <option value="enigma">Enigma (3-rotor)</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label>Mode</label>
+            <div class="seg" role="tablist" aria-label="Encryption mode">
+              <button class="seg-btn active" data-mode="encrypt" role="tab">
+                Encrypt
+              </button>
+              <button class="seg-btn" data-mode="decrypt" role="tab">
+                Decrypt
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" id="keepNonLetters" checked />
+              <span>Preserve non-letters (spaces, numbers, punctuation)</span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Vigenere -->
+          <div class="algo" data-algo="vigenere">
+            <h3 class="algo-title">Vigenere</h3>
+            <div class="row">
+              <label for="vigKey">Key</label>
+              <input id="vigKey" type="text" placeholder="Example: LEMON" />
+            </div>
+          </div>
+
+          <!-- Affine -->
+          <div class="algo hidden" data-algo="affine">
+            <h3 class="algo-title">Affine</h3>
+            <div class="row two">
+              <div>
+                <label for="affA">a (coprime with 26)</label>
+                <input id="affA" type="number" min="0" max="25" value="5" />
+              </div>
+              <div>
+                <label for="affB">b</label>
+                <input id="affB" type="number" min="0" max="25" value="8" />
+              </div>
+            </div>
+            <p class="hint">
+              E(x) = (a·x + b) mod 26, D(x) = a⁻¹·(x − b) mod 26
+            </p>
+          </div>
+
+          <!-- Playfair -->
+          <div class="algo hidden" data-algo="playfair26">
+            <h3 class="algo-title">Playfair (26 letters)</h3>
+            <div class="row">
+              <label for="pfKey">Key</label>
+              <input id="pfKey" type="text" placeholder="Example: MONARCHY" />
+            </div>
+            <div class="row">
+              <label for="pfFiller">Filler (for duplicate or odd pairs)</label>
+              <input id="pfFiller" type="text" maxlength="1" value="X" />
+            </div>
+
+            <div class="mini">
+              <button id="btnShowPF" class="btn ghost" type="button">
+                Show Matrix
+              </button>
+            </div>
+            <pre id="pfMatrix" class="pre hidden"></pre>
+          </div>
+
+          <!-- Hill -->
+          <div class="algo hidden" data-algo="hill">
+            <h3 class="algo-title">Hill Cipher</h3>
+            <div class="row">
+              <label for="hillSize">Matrix Size</label>
+              <select id="hillSize">
+                <option value="2">2×2</option>
+                <option value="3">3×3</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="hillKey">
+                Key Matrix (0–25, space/comma separated)
+              </label>
+              <textarea id="hillKey" rows="4" spellcheck="false">
+3 3
+2 5</textarea
+              >
+            </div>
+
+            <p class="hint">
+              The key must be invertible modulo 26 (determinant must have an
+              inverse).
+            </p>
+          </div>
+
+          <!-- Enigma -->
+          <div class="algo hidden" data-algo="enigma">
+            <h3 class="algo-title">Enigma (3-rotor)</h3>
+
+            <div class="row two">
+              <div>
+                <label for="rotorL">Left Rotor</label>
+                <select id="rotorL">
+                  <option>I</option>
+                  <option>II</option>
+                  <option selected>III</option>
+                  <option>IV</option>
+                  <option>V</option>
+                </select>
+              </div>
+              <div>
+                <label for="rotorM">Middle Rotor</label>
+                <select id="rotorM">
+                  <option>I</option>
+                  <option selected>II</option>
+                  <option>III</option>
+                  <option>IV</option>
+                  <option>V</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row two">
+              <div>
+                <label for="rotorR">Right Rotor</label>
+                <select id="rotorR">
+                  <option selected>I</option>
+                  <option>II</option>
+                  <option>III</option>
+                  <option>IV</option>
+                  <option>V</option>
+                </select>
+              </div>
+              <div>
+                <label for="reflector">Reflector</label>
+                <select id="reflector">
+                  <option selected>B</option>
+                  <option>C</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row two">
+              <div>
+                <label for="ring">Ring Setting (AAA)</label>
+                <input id="ring" type="text" maxlength="3" value="AAA" />
+              </div>
+              <div>
+                <label for="pos">Start Position (AAA)</label>
+                <input id="pos" type="text" maxlength="3" value="AAA" />
+              </div>
+            </div>
+
+            <div class="row">
+              <label for="plug">
+                Plugboard Pairs (optional, format: AB CD EF)
+              </label>
+              <input id="plug" type="text" placeholder="Example: AQ EP TY" />
+            </div>
+
+            <p class="hint">
+              Enigma uses the same configuration for encryption and decryption.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: IO -->
+      <section class="card">
+        <div class="card-hd">
+          <h2>Input & Output</h2>
+        </div>
+
+        <div class="io">
+          <div class="io-col">
+            <label for="inputText">Text</label>
+            <textarea
+              id="inputText"
+              placeholder="Type your message here..."
+            ></textarea>
+          </div>
+
+          <div class="io-col">
+            <label for="outputText">Result</label>
+            <textarea
+              id="outputText"
+              readonly
+              placeholder="The result will appear here..."
+            ></textarea>
+
+            <div class="io-actions">
+              <button id="btnRun" class="btn primary" type="button">Run</button>
+              <button id="btnCopy" class="btn ghost" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <details class="details">
+          <summary>Log / Notes</summary>
+          <pre id="log" class="pre"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+    <div class="signature">aufa ika paramesti • 21120123140139</div>
+  </body>
+</html>
