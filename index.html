@@ -54,10 +54,20 @@
           <div class="row">
             <label>Mode</label>
             <div class="seg" role="tablist" aria-label="Encryption mode">
-              <button class="seg-btn active" data-mode="encrypt" role="tab">
+              <button
+                class="seg-btn active"
+                data-mode="encrypt"
+                role="tab"
+                type="button"
+              >
                 Encrypt
               </button>
-              <button class="seg-btn" data-mode="decrypt" role="tab">
+              <button
+                class="seg-btn"
+                data-mode="decrypt"
+                role="tab"
+                type="button"
+              >
                 Decrypt
               </button>
             </div>
@@ -254,6 +264,8 @@
           <summary>Log / Notes</summary>
           <pre id="log" class="pre"></pre>
         </details>
+
+        <p id="msg" class="msg hidden"></p>
       </section>
     </main>
 
